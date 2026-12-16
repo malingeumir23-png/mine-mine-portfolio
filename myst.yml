@@ -34,7 +34,15 @@ project:
        - file: activities/Laboratory_Exercise_(Model_Inference_on_Custom_Dataset).ipynb
        - file: activities/Deep_Learning_Blog_Post.ipynb
     - file: projects.md
-
+      children:
+        - title: FSL Recognition
+          children:
+            - file: FSL Recognition/phase1.md
+            - file: FSL Recognition/phase2.md
+            - file: FSL Recognition/phase3.md
+            - file: FSL Recognition/phase4.md
+            - file: FSL Recognition/phase5.md
+            - file: FSL Recognition/SignSpeak_FSL_Recognition.ipynb
 site:
   template: book-theme
   options:
