@@ -1,0 +1,323 @@
+
+/* =========================================================
+   BLUEBERRY EDITORIAL — MYST PORTFOLIO
+   Controlled redesign. Original stylesheet is backed up.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --vanilla: #F3EBDD;
+  --compote: #51446B;
+  --midnight: #1D223F;
+  --blueberry-cream: #8888CB;
+  --blueberry-blue: #6C8DBA;
+
+  --ink: #29263B;
+  --muted-ink: #716B7B;
+  --surface: rgba(255, 251, 244, 0.78);
+  --surface-strong: rgba(255, 251, 244, 0.94);
+  --line: rgba(81, 68, 107, 0.15);
+  --soft-shadow: 0 18px 55px rgba(49, 39, 70, 0.09);
+
+  --font-display: "Nourd", "Avenir Next", Georgia, serif;
+  --font-interface: "Montserrat", "Avenir Next", Arial, sans-serif;
+  --font-editorial: "Lancelot", Georgia, serif;
+}
+
+html {
+  min-height: 100%;
+  background: var(--vanilla);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(136, 136, 203, 0.19), transparent 34%),
+    radial-gradient(ellipse at 88% 24%, rgba(108, 141, 186, 0.15), transparent 32%),
+    radial-gradient(ellipse at 52% 92%, rgba(81, 68, 107, 0.09), transparent 38%),
+    var(--vanilla);
+  font-family: var(--font-interface);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  color: var(--vanilla);
+  background: var(--compote);
+}
+
+/* Top navigation */
+
+.myst-top-nav,
+.myst-top-nav-bar {
+  background: rgba(243, 235, 221, 0.88) !important;
+  border-bottom: 1px solid var(--line) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.myst-top-nav a,
+.myst-top-nav-bar a {
+  color: var(--compote);
+  font-family: var(--font-interface);
+}
+
+/* Sidebar */
+
+.myst-primary-sidebar {
+  background: rgba(243, 235, 221, 0.91) !important;
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.myst-primary-sidebar-toc,
+.myst-primary-sidebar-nav {
+  font-family: var(--font-interface);
+}
+
+.myst-primary-sidebar-toc a,
+.myst-primary-sidebar-nav a {
+  color: var(--compote);
+  border-radius: 10px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.myst-primary-sidebar-toc a:hover,
+.myst-primary-sidebar-nav a:hover {
+  color: var(--midnight);
+  background: rgba(136, 136, 203, 0.13);
+}
+
+/* Main article surface — selectors match the generated MyST DOM */
+
+main.article-grid > article.article {
+  box-sizing: border-box;
+  justify-self: center;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 30px;
+  padding: clamp(1.35rem, 4vw, 3.4rem);
+  box-shadow: var(--soft-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+main.article-grid {
+  padding-top: clamp(1.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+}
+
+/* Page title */
+
+.myst-fm-block {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem) !important;
+  padding-top: clamp(0.5rem, 2vw, 1.5rem) !important;
+}
+
+.myst-fm-block-title {
+  color: var(--compote) !important;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.8rem) !important;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+/* Editorial typography */
+
+main.article-grid article h1:not(.myst-fm-block-title),
+main.article-grid article h2 {
+  color: var(--compote);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin-top: 2.7rem;
+  margin-bottom: 1rem;
+}
+
+main.article-grid article h1:not(.myst-fm-block-title) {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+main.article-grid article h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+
+main.article-grid article h3,
+main.article-grid article h4 {
+  color: var(--midnight);
+  font-family: var(--font-interface);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+main.article-grid article p,
+main.article-grid article li {
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: 1.13rem;
+  line-height: 1.85;
+}
+
+main.article-grid article strong {
+  color: var(--compote);
+  font-weight: 700;
+}
+
+main.article-grid article a {
+  color: var(--compote);
+  text-decoration-color: rgba(81, 68, 107, 0.35);
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+main.article-grid article a:hover {
+  color: var(--blueberry-cream);
+}
+
+main.article-grid article ul,
+main.article-grid article ol {
+  padding-left: 1.5rem;
+}
+
+main.article-grid article li {
+  padding-left: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Dividers and quotations */
+
+main.article-grid article hr {
+  height: 1px;
+  border: 0;
+  margin: 2.5rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(81, 68, 107, 0.28),
+    transparent
+  );
+}
+
+main.article-grid article blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--compote);
+  background: rgba(136, 136, 203, 0.11);
+  border-left: 3px solid var(--blueberry-cream);
+  border-radius: 0 16px 16px 0;
+}
+
+/* Code — preserve the technical character of the portfolio */
+
+main.article-grid article pre {
+  overflow-x: auto;
+  padding: 1.35rem;
+  color: var(--vanilla);
+  background: var(--midnight) !important;
+  border: 1px solid rgba(136, 136, 203, 0.2);
+  border-radius: 17px;
+  box-shadow: 0 12px 28px rgba(29, 34, 63, 0.13);
+}
+
+main.article-grid article pre code {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+main.article-grid article p code,
+main.article-grid article li code,
+main.article-grid article td code {
+  color: var(--compote);
+  background: rgba(136, 136, 203, 0.13);
+  border-radius: 5px;
+  padding: 0.12em 0.35em;
+}
+
+/* Tables */
+
+main.article-grid article table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface-strong);
+}
+
+main.article-grid article th {
+  color: var(--vanilla);
+  background: var(--compote);
+  font-family: var(--font-interface);
+  font-weight: 600;
+}
+
+main.article-grid article th,
+main.article-grid article td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Images and figures */
+
+main.article-grid article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+main.article-grid article figure {
+  margin: 2rem 0;
+}
+
+main.article-grid article figcaption {
+  color: var(--muted-ink);
+  font-family: var(--font-interface);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.7rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  main.article-grid {
+    padding: 0.8rem 0.65rem 2rem;
+  }
+
+  main.article-grid > article.article {
+    padding: 1.35rem;
+    border-radius: 21px;
+  }
+
+  .myst-fm-block-title {
+    font-size: clamp(2.7rem, 12vw, 4.2rem) !important;
+  }
+
+  main.article-grid article p,
+  main.article-grid article li {
+    font-size: 1.06rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

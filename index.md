@@ -1,23 +1,24 @@
-:::{div}
-:class: portfolio-glass
-# Eumir Maling
+**Data Science & Applied AI**
 
-**Bachelor of Science in Data Science | 4th year**
+Selected works, technical projects, and explorations in data science, machine learning, and deep learning.
+
+---
 
 ## About Me
 
-I am a 4th year Data Science student interested in machine learning, deep learning, data analysis, and the practical use of data to solve problems. This portfolio contains my work and learning progress throughout the course.
+I am a Data Science student interested in machine learning, deep learning, data analysis, and building practical applications with data.
 
-## Data Science Interests
+This portfolio presents selected technical work, implementations, experiments, and projects.
+
+## Areas of Interest
 
 - Deep Learning and Machine Learning
-- Working with real-world datasets
-- Data visualization and exploration
-- Geospatial data and mapping
-- Building practical AI applications
-- Cloud-based and API development
+- Data Analysis and Exploration
+- Applied Artificial Intelligence
+- Data Visualization
+- Practical AI Applications
 
-## Skills and Tools
+## Technical Skills
 
 - **Programming:** Python
 - **Machine Learning:** Scikit-learn
@@ -27,12 +28,7 @@ I am a 4th year Data Science student interested in machine learning, deep learni
 - **Web and APIs:** FastAPI
 - **Development:** Git and GitHub
 
-## Portfolio
-
-This portfolio contains my lessons, hands-on activities, notebooks, and selected projects from the course.
-
+## Explore My Work
 - [Lessons](lessons.md)
 - [Activities](activities.md)
 - [Projects](projects.md)
-
-:::

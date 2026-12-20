@@ -1,0 +1,51 @@
+version: 1
+
+project:
+  title: Deep Learning Portfolio
+  description: A collection of my Deep Learning lessons, activities, and projects
+
+  static_files:
+    - images
+
+  toc:
+    - file: index.md
+
+    - file: lessons.md
+      children:
+        - title: Week 2
+          children:
+            - file: lessons/Week 2/A - Foundational Concept of Deep Learning.ipynb
+            - file: lessons/Week 2/B - Understanding Deep Learning.ipynb
+            - file: lessons/Week 2/C - PyTorch Basics.ipynb
+
+        - title: Week 3
+          children:
+            - file: lessons/Week 3/A - Foundational Concept of Deep Learning.ipynb
+            - file: lessons/Week 3/B - Understanding Deep Learning.ipynb
+            - file: lessons/Week 3/C - PyTorch Basics.ipynb
+
+    - file: activities.md
+      children:
+       - file: activities/Laboratory_Task_2.ipynb
+       - file: activities/Laboratory_Task_3.ipynb
+       - file: activities/Laboratory_Task_4.ipynb
+       - file: activities/Laboratory_Task_5.ipynb
+       - file: activities/Laboratory_Task_6.ipynb      
+       - file: activities/Laboratory_Exercise_(Model_Inference_on_Custom_Dataset).ipynb
+       - file: activities/Deep_Learning_Blog_Post.ipynb
+    - file: projects.md
+      children:
+        - title: FSL Recognition
+          children:
+            - file: FSL Recognition/phase1.md
+            - file: FSL Recognition/phase2.md
+            - file: FSL Recognition/phase3.md
+            - file: FSL Recognition/phase4.md
+            - file: FSL Recognition/phase5.md
+            - file: FSL Recognition/SignSpeak_FSL_Recognition.ipynb
+site:
+  template: book-theme
+  options:
+    style: ./style-new.css
+  parts:
+    primary_sidebar_footer: _site/primary_sidebar_footer.md

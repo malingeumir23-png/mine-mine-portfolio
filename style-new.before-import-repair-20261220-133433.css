@@ -1,0 +1,378 @@
+
+/* ==========================================
+   EUMIR MALING — BLUEBERRY EDITORIAL
+   New visual foundation
+   ========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Lancelot&family=Montserrat:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Core palette */
+    --vanilla: #F3EBDD;
+    --blueberry: #51446B;
+    --midnight: #1D223F;
+    --cream-blue: #8888CB;
+    --sponge-blue: #6C8DBA;
+
+    /* Supporting surfaces */
+    --vanilla-light: #FAF6EF;
+    --vanilla-deep: #E8DDCC;
+
+    /* Translucent materials */
+    --surface: rgba(255, 252, 246, 0.66);
+    --surface-strong: rgba(255, 252, 246, 0.84);
+    --surface-soft: rgba(243, 235, 221, 0.48);
+    --surface-border: rgba(81, 68, 107, 0.13);
+
+    /* Typography */
+    --font-display: "Nourd", Georgia, serif;
+    --font-interface: "Montserrat", sans-serif;
+    --font-editorial: "Lancelot", Georgia, serif;
+}
+
+/* ==========================================
+   ATMOSPHERE
+   ========================================== */
+
+html {
+    background: var(--vanilla);
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--vanilla);
+
+    background-image:
+        radial-gradient(
+            ellipse at 8% 12%,
+            rgba(136, 136, 203, 0.19),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 92% 20%,
+            rgba(108, 141, 186, 0.17),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 50% 95%,
+            rgba(81, 68, 107, 0.10),
+            transparent 45%
+        );
+
+    background-attachment: fixed;
+    color: var(--midnight);
+    font-family: var(--font-interface);
+}
+
+/* Original background becomes a subtle atmospheric layer */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("./images/background.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0.20;
+    filter: blur(22px);
+}
+
+/* ==========================================
+   MAIN LAYOUT
+   ========================================== */
+
+.bd-main,
+.bd-main-container,
+.bd-content,
+.bd-article {
+    background: transparent !important;
+}
+
+.bd-content {
+    max-width: 1100px;
+}
+
+/* Main editorial surface */
+
+.bd-article-container {
+    background: var(--surface) !important;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+
+    box-shadow:
+        0 18px 55px rgba(81, 68, 107, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+article,
+.bd-article > * {
+    background: transparent !important;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--blueberry);
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 700;
+
+    margin-top: 3.5rem;
+    margin-bottom: 1.3rem;
+    padding-bottom: 0.8rem;
+
+    border-bottom: 1px solid rgba(81, 68, 107, 0.16);
+}
+
+h3,
+h4 {
+    font-family: var(--font-interface);
+    font-weight: 600;
+}
+
+p,
+li {
+    font-family: var(--font-editorial);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--midnight);
+}
+
+strong {
+    color: var(--blueberry);
+    font-weight: 700;
+}
+
+/* ==========================================
+   LINKS
+   ========================================== */
+
+a {
+    color: var(--blueberry);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: var(--cream-blue);
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+.bd-sidebar {
+    background: rgba(243, 235, 221, 0.76) !important;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid var(--surface-border);
+}
+
+.bd-sidebar .nav-link {
+    color: var(--blueberry);
+    font-family: var(--font-interface);
+    font-size: 0.88rem;
+    border-radius: 12px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.bd-sidebar .nav-link:hover {
+    background: rgba(136, 136, 203, 0.13);
+    color: var(--midnight);
+}
+
+.bd-sidebar .nav-link.active {
+    background: rgba(81, 68, 107, 0.11);
+    color: var(--blueberry);
+    font-weight: 700;
+    border-left: 2px solid var(--blueberry);
+}
+
+/* ==========================================
+   TOP NAVIGATION
+   ========================================== */
+
+.myst-top-nav-bar {
+    background: rgba(243, 235, 221, 0.76) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--surface-border);
+}
+
+/* ==========================================
+   CODE
+   ========================================== */
+
+code {
+    color: var(--blueberry);
+    background: rgba(136, 136, 203, 0.12);
+
+    border: 1px solid rgba(81, 68, 107, 0.10);
+    border-radius: 7px;
+
+    padding: 0.15rem 0.4rem;
+    font-family: var(--font-interface);
+    font-size: 0.85em;
+}
+
+pre {
+    background: var(--midnight) !important;
+    color: var(--vanilla) !important;
+
+    border: 1px solid rgba(136, 136, 203, 0.22);
+    border-radius: 16px;
+
+    padding: 1.2rem;
+    overflow-x: auto;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+table {
+    color: var(--midnight);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+table thead {
+    background: rgba(81, 68, 107, 0.12);
+}
+
+table th {
+    color: var(--blueberry);
+    font-family: var(--font-interface);
+}
+
+table td {
+    border-color: rgba(81, 68, 107, 0.12);
+}
+
+/* ==========================================
+   EDITORIAL DETAILS
+   ========================================== */
+
+blockquote {
+    background: rgba(136, 136, 203, 0.10);
+    border-left: 3px solid var(--cream-blue);
+
+    border-radius: 0 16px 16px 0;
+    padding: 1rem 1.4rem;
+
+    color: var(--blueberry);
+    font-family: var(--font-editorial);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(81, 68, 107, 0.16);
+    margin: 3rem 0;
+}
+
+/* Images */
+
+img {
+    border-radius: 18px;
+}
+
+/* ==========================================
+   SELECTION AND SCROLLBAR
+   ========================================== */
+
+::selection {
+    background: var(--cream-blue);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--vanilla);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(81, 68, 107, 0.35);
+    border-radius: 20px;
+}
+
+/* ==========================================
+   REMOVE UNNECESSARY BRANDING
+   ========================================== */
+
+.myst-home-link {
+    display: none !important;
+}
+
+.myst-top-nav-bar > div:first-child {
+    display: none !important;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .bd-article-container {
+        padding: 1.5rem;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    p,
+    li {
+        font-size: 1.1rem;
+    }
+}
+
