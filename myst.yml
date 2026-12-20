@@ -47,6 +47,6 @@ site:
   template: book-theme
   options:
     logo_text: " "
-    # style: ./style-new.css
+    style: ./style.css
   parts:
     primary_sidebar_footer: _site/primary_sidebar_footer.md

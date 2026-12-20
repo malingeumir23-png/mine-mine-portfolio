@@ -29,9 +29,6 @@ body {
     background-position: center center;
     background-attachment: fixed;
     background-repeat: no-repeat;
-    color: var(--ivory);
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    min-height: 100vh;
 }
 /* -----------------------------------------
    Main content
