@@ -623,3 +623,16 @@ html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid articl
 ::-webkit-scrollbar-thumb:hover {
   background: #51446B !important;
 }
+
+/* Smaller Contents list */
+html body .myst-outline :is(a, li),
+html body [class*="col-margin-right"] :is(a, li) {
+  font-size: .72rem !important;
+  line-height: 1.4 !important;
+}
+
+html body .myst-outline a,
+html body [class*="col-margin-right"] li a {
+  padding-top: .3rem !important;
+  padding-bottom: .3rem !important;
+}
