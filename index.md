@@ -1,34 +1,77 @@
-**Data Science & Applied AI**
+---
+title: Deep Learning Portfolio
+site:
+  hide_title_block: true
+---
 
-Selected works, technical projects, and explorations in data science, machine learning, and deep learning.
+**Eumir Maling**
+
+# Learning through data. Building through intelligence.
+
+A personal collection of technical explorations, implementations, and projects in data science, machine learning, and deep learning.
 
 ---
 
-## About Me
+## A little about me
 
-I am a Data Science student interested in machine learning, deep learning, data analysis, and building practical applications with data.
+I am a Data Science student interested in understanding how data and intelligent systems can be used to solve practical problems.
 
-This portfolio presents selected technical work, implementations, experiments, and projects.
+This portfolio documents my academic journey through technical exercises, experiments, implementations, and applied projects.
 
-## Areas of Interest
+## Areas of exploration
 
-- Deep Learning and Machine Learning
-- Data Analysis and Exploration
-- Applied Artificial Intelligence
-- Data Visualization
-- Practical AI Applications
+**01 — Machine Learning**
 
-## Technical Skills
+Exploring algorithms, predictive modelling, and data-driven approaches to problem-solving.
 
-- **Programming:** Python
-- **Machine Learning:** Scikit-learn
-- **Deep Learning:** PyTorch
-- **Data Analysis:** Pandas, NumPy
-- **Visualization:** Matplotlib
-- **Web and APIs:** FastAPI
-- **Development:** Git and GitHub
+**02 — Deep Learning**
 
-## Explore My Work
-- [Lessons](lessons.md)
-- [Activities](activities.md)
-- [Projects](projects.md)
+Studying neural networks, model architectures, and practical implementations using PyTorch.
+
+**03 — Data Analysis**
+
+Working with data processing, exploration, interpretation, and visualization.
+
+**04 — Applied AI**
+
+Exploring how artificial intelligence can be integrated into useful applications and real-world workflows.
+
+---
+
+## Technical toolkit
+
+| Area | Tools and technologies |
+|---|---|
+| Programming | Python |
+| Machine Learning | Scikit-learn |
+| Deep Learning | PyTorch |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib |
+| Web and APIs | FastAPI |
+| Development | Git, GitHub |
+
+---
+
+## Explore my work
+
+### 01 — Lessons
+
+Course materials, foundational concepts, and deep learning implementations.
+
+[Explore lessons →](lessons.md)
+
+### 02 — Activities
+
+Laboratory exercises, practical applications, and technical experiments.
+
+[Explore activities →](activities.md)
+
+### 03 — Projects
+
+Applied projects documenting the development and implementation of technical solutions.
+
+[Explore projects →](projects.md)
+
+---
+
+*An ongoing record of learning, experimentation, and development.*
