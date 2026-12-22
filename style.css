@@ -950,3 +950,85 @@ html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid > arti
 html:is(.dark, [data-theme='dark'], [data-mode='dark']) .bd-article-container {
   background: rgba(29, 34, 63, .68) !important;
 }
+
+
+/* ---------- Search bar: compact soft glass pill ---------- */
+html body button:has(kbd) {
+  --sb-bg: rgba(251, 246, 237, .72);
+  --sb-text: #51446B;
+  --sb-border: rgba(81, 68, 107, .28);
+  --sb-shadow: 0 8px 20px rgba(29, 34, 63, .16), inset 0 1px 0 rgba(255,255,255,.7);
+
+  display: flex !important;
+  align-items: center !important;
+  gap: .55rem !important;
+  width: 185px !important;
+  min-width: 185px !important;
+  height: 40px !important;
+  padding: 0 .8rem !important;
+  font-size: 0 !important;
+  color: var(--sb-text) !important;
+  background: var(--sb-bg) !important;
+  border: 1px solid var(--sb-border) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--sb-shadow) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) body button:has(kbd) {
+  --sb-bg: rgba(37, 41, 67, .6);
+  --sb-text: #E3DDF2;
+  --sb-border: rgba(136, 136, 203, .4);
+  --sb-shadow: 0 10px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+html body button:has(kbd):hover,
+html body button:has(kbd):focus-visible {
+  transform: translateY(-1px);
+  border-color: #8888CB !important;
+  box-shadow: var(--sb-shadow), 0 0 0 4px rgba(136,136,203,.22), 0 0 22px rgba(136,136,203,.4) !important;
+}
+
+/* Hide original icon and placeholder */
+html body button:has(kbd) > svg,
+html body button:has(kbd) > span:not(:has(kbd)) {
+  display: none !important;
+}
+
+/* Magnifying glass icon */
+html body button:has(kbd)::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  order: 0;
+
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238888CB' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.8' cy='10.8' r='6.8'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Eumir typography */
+html body button:has(kbd)::after {
+  content: "Eumir";
+  display: inline-block;
+  order: 1;
+  color: var(--sb-text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: .82rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Remove keyboard shortcut */
+html body button:has(kbd) kbd {
+  display: none !important;
+}
+
+html body button:has(kbd) > :not(svg) {
+  order: 2;
+  margin-left: auto;
+}
