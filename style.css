@@ -520,16 +520,24 @@ main.article-grid article table {
   }
 
   .myst-primary-sidebar-pointer {
-    position: relative !important;
-    top: auto !important;
     width: auto !important;
     max-width: none !important;
     height: 100% !important;
     margin: 0 !important;
+    pointer-events: auto !important;
   }
 
   .myst-primary-sidebar-nav {
-    border-radius: 0 18px 18px 0 !important;
+    border-radius: 18px !important;
+    pointer-events: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background-clip: padding-box !important;
+  }
+
+  .myst-primary-sidebar-nav a {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
   }
 
   main.article-grid {
