@@ -937,3 +937,16 @@ body::after {
     display: none;
   }
 }
+
+/* See-through main card */
+main.article-grid > article.article,
+.bd-article-container {
+  background: rgba(251, 246, 237, .78) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid > article.article,
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) .bd-article-container {
+  background: rgba(29, 34, 63, .68) !important;
+}
