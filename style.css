@@ -783,28 +783,6 @@ main.article-grid article p:has(> strong:only-child):has(+ h2) strong {
   line-height: 1.1;
 }
 
-/* Star with stardust divider */
-main.article-grid article hr {
-  position: relative;
-  height: 30px !important;
-  margin: 2rem 0 !important;
-  border: 0 !important;
-  background: none !important;
-  filter: none;
-  overflow: visible;
-  --glow: rgba(136,136,203,.45);
-  --dot: rgba(81,68,107,.75);
-  --dot-soft: rgba(81,68,107,.4);
-  --star: #51446B;
-}
-
-html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid article hr {
-  --glow: rgba(169,169,224,.5);
-  --dot: rgba(227,221,242,.85);
-  --dot-soft: rgba(227,221,242,.45);
-  --star: #E3DDF2;
-}
-
 /* Glow in the center plus scattered stardust */
 main.article-grid article hr::before {
   content: "";
@@ -813,32 +791,20 @@ main.article-grid article hr::before {
   top: 50%;
   width: 300px;
   max-width: 100%;
-  height: 30px;
+  height: 64px;
   transform: translate(-50%, -50%);
   background:
-    radial-gradient(circle 24px at 50% 50%, var(--glow), transparent),
-    radial-gradient(circle 1px at 6% 56%, var(--dot-soft) 0 1px, transparent 1.5px),
-    radial-gradient(circle 2px at 14% 34%, var(--dot-soft) 0 1.2px, transparent 2px),
-    radial-gradient(circle 2px at 24% 62%, var(--dot) 0 1.6px, transparent 2px),
-    radial-gradient(circle 1px at 34% 40%, var(--dot) 0 1px, transparent 1.5px),
-    radial-gradient(circle 2px at 41% 60%, var(--dot) 0 1.4px, transparent 2px),
-    radial-gradient(circle 2px at 59% 38%, var(--dot) 0 1.4px, transparent 2px),
-    radial-gradient(circle 1px at 66% 60%, var(--dot) 0 1px, transparent 1.5px),
-    radial-gradient(circle 2px at 76% 38%, var(--dot) 0 1.6px, transparent 2px),
-    radial-gradient(circle 2px at 86% 66%, var(--dot-soft) 0 1.2px, transparent 2px),
-    radial-gradient(circle 1px at 94% 44%, var(--dot-soft) 0 1px, transparent 1.5px);
+    radial-gradient(circle 26px at 50% 50%, var(--glow), transparent 100%),
+    radial-gradient(circle 1px at 6% 53%, var(--dot-soft) 0 1px, transparent 1.5px),
+    radial-gradient(circle 2px at 14% 42%, var(--dot-soft) 0 1.2px, transparent 2px),
+    radial-gradient(circle 2px at 24% 56%, var(--dot) 0 1.6px, transparent 2px),
+    radial-gradient(circle 1px at 34% 45%, var(--dot) 0 1px, transparent 1.5px),
+    radial-gradient(circle 2px at 41% 55%, var(--dot) 0 1.4px, transparent 2px),
+    radial-gradient(circle 2px at 59% 44%, var(--dot) 0 1.4px, transparent 2px),
+    radial-gradient(circle 1px at 66% 55%, var(--dot) 0 1px, transparent 1.5px),
+    radial-gradient(circle 2px at 76% 44%, var(--dot) 0 1.6px, transparent 2px),
+    radial-gradient(circle 2px at 86% 58%, var(--dot-soft) 0 1.2px, transparent 2px),
+    radial-gradient(circle 1px at 94% 47%, var(--dot-soft) 0 1px, transparent 1.5px);
   background-repeat: no-repeat;
-}
-
-/* The star */
-main.article-grid article hr::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  transform: translate(-50%, -50%);
-  background: var(--star);
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  pointer-events: none;
 }
