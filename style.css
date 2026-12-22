@@ -1032,3 +1032,17 @@ html body button:has(kbd) > :not(svg) {
   order: 2;
   margin-left: auto;
 }
+
+/* ---------- EM logo alignment ---------- */
+html body .myst-primary-sidebar img {
+  width: 46px !important;
+  height: 46px !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+}
+
+html body .myst-primary-sidebar a:has(img) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
