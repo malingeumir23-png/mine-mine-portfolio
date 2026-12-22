@@ -844,3 +844,96 @@ main.article-grid article hr::after {
   background: var(--star);
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
 }
+
+/* =========================================
+   MOVING BACKGROUND: GLOWING STARS + SHOOTING STARS
+   ========================================= */
+
+/* Keeps the card, menus and text above the stars */
+main.article-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* Twinkling stars with a soft glow, hidden over the moon */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 3px at 40px 60px, #fff 0 1.4px, transparent 3px),
+    radial-gradient(circle 3px at 180px 110px, #A9C1E4 0 1.2px, transparent 3px),
+    radial-gradient(circle 3px at 260px 30px, #fff 0 1.4px, transparent 3px),
+    radial-gradient(circle 3px at 100px 200px, #A9A9E0 0 1.2px, transparent 3px),
+    radial-gradient(circle 3px at 230px 220px, #fff 0 1.3px, transparent 3px),
+    radial-gradient(circle 3px at 20px 150px, #A9C1E4 0 1.1px, transparent 3px);
+  background-size: 300px 260px;
+  filter: drop-shadow(0 0 3px rgba(200,210,255,.95)) drop-shadow(0 0 8px rgba(136,136,203,.8));
+  -webkit-mask-image: radial-gradient(ellipse 50% 260px at 50% 0%, transparent 82%, #000 100%);
+  mask-image: radial-gradient(ellipse 50% 260px at 50% 0%, transparent 82%, #000 100%);
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
+}
+
+/* Three quick shooting stars, each on its own timing */
+html::after,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 170px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  box-shadow: 0 0 8px rgba(169,193,228,1), 0 0 18px rgba(136,136,203,.7);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: rotate(25deg);
+}
+
+html::after {
+  top: 26%;
+  left: 3%;
+  animation: shooting-star 3s linear infinite .5s;
+}
+
+body::before {
+  top: 14%;
+  left: 72%;
+  animation: shooting-star 4s linear infinite 1.7s;
+}
+
+body::after {
+  top: 50%;
+  left: 34%;
+  animation: shooting-star 5s linear infinite 2.6s;
+}
+
+@keyframes shooting-star {
+  0% { opacity: 0; transform: translate(0, 0) rotate(25deg); }
+  3% { opacity: 1; transform: translate(0, 0) rotate(25deg); }
+  28% { opacity: 0; transform: translate(40vw, 19vw) rotate(25deg); }
+  100% { opacity: 0; transform: translate(40vw, 19vw) rotate(25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  html::after,
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+
+  html::after,
+  body::before,
+  body::after {
+    display: none;
+  }
+}
