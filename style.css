@@ -782,3 +782,39 @@ main.article-grid article p:has(> strong:only-child):has(+ h2) strong {
   letter-spacing: 0;
   line-height: 1.1;
 }
+
+/* Glow thread divider */
+main.article-grid article hr {
+  position: relative;
+  height: 1px !important;
+  margin: 2.4rem 0 !important;
+  border: 0 !important;
+  overflow: visible;
+  background: linear-gradient(90deg, transparent, #8888CB 20%, #8888CB 80%, transparent) !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+  filter: drop-shadow(0 0 5px rgba(136,136,203,.55));
+}
+
+/* Sparkle in the middle */
+main.article-grid article hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  background: #51446B;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+/* Dark mode: brighter line and sparkle */
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid article hr {
+  background: linear-gradient(90deg, transparent, #8888CB 20%, #A9A9E0 50%, #8888CB 80%, transparent) !important;
+  filter: drop-shadow(0 0 6px rgba(136,136,203,.7));
+}
+
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) main.article-grid article hr::after {
+  background: #E3DDF2;
+}
