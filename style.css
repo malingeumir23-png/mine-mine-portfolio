@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Lancelot&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+
 /* =========================================
    BLUEBERRY EDITORIAL — THEME
    ========================================= */
@@ -770,4 +772,13 @@ main.article-grid article p:has(> strong:only-child) + h2::before {
   main.article-grid > article.article > :not([class*="margin"]):not(nav):not(aside) {
     margin-left: -110px !important;
   }
+}
+
+/* Handwritten name above the headline */
+main.article-grid article p:has(> strong:only-child):has(+ h2) strong {
+  font-family: 'Sacramento', cursive !important;
+  font-weight: 400 !important;
+  font-size: 2.8rem;
+  letter-spacing: 0;
+  line-height: 1.1;
 }
