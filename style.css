@@ -1151,3 +1151,81 @@ html body button:has(kbd) > :not(svg) {
       inset 3px 0 0 #6C8DBA !important;
   }
 }
+
+/* =========================================
+   SEARCH POPUP: FLOATING GLASS FIELD (NO BLACK BOX)
+   ========================================= */
+
+/* 1. Remove the black box around the field */
+html body :is(dialog, [role="dialog"]),
+html body :is(dialog, [role="dialog"]) :is(div, form, section):has(input),
+html body :is(dialog, [role="dialog"]) :is(div, section):has(> ul),
+html body :is(dialog, [role="dialog"]) :is(div, section):has(> ol) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 2. The field itself: one midnight glass pill */
+html body :is(dialog, [role="dialog"]) input {
+  height: 56px !important;
+  padding-left: 3.2rem !important;
+  padding-right: 1.4rem !important;
+  font-size: 1.05rem !important;
+  color: #51446B !important;
+  caret-color: #8888CB;
+  background: rgba(251, 246, 237, .85) !important;
+  border: 1px solid rgba(136, 136, 203, .5) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 14px 40px rgba(29, 34, 63, .35) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) body :is(dialog, [role="dialog"]) input {
+  color: #E3DDF2 !important;
+  background: rgba(29, 34, 63, .72) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45) !important;
+}
+
+html body :is(dialog, [role="dialog"]) input::placeholder {
+  color: #8888CB;
+  opacity: 1;
+}
+
+/* 3. Starlight focus ring */
+html body :is(dialog, [role="dialog"]) input:focus,
+html body :is(dialog, [role="dialog"]) input:focus-visible {
+  outline: none !important;
+  border-color: #8888CB !important;
+  box-shadow: 0 14px 40px rgba(29, 34, 63, .35), 0 0 0 4px rgba(136, 136, 203, .2), 0 0 22px rgba(136, 136, 203, .35) !important;
+}
+
+/* 4. Search results as soft rounded cards */
+html body :is(dialog, [role="dialog"]) :is(ul, ol) {
+  margin-top: .8rem;
+  padding: 0;
+  list-style: none;
+}
+
+html body :is(dialog, [role="dialog"]) li {
+  margin-bottom: .5rem;
+  background: rgba(251, 246, 237, .85) !important;
+  border: 1px solid rgba(136, 136, 203, .3);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+html:is(.dark, [data-theme='dark'], [data-mode='dark']) body :is(dialog, [role="dialog"]) li {
+  background: rgba(29, 34, 63, .72) !important;
+}
+
+html body :is(dialog, [role="dialog"]) li:hover {
+  transform: translateY(-1px);
+  border-color: #8888CB;
+}
