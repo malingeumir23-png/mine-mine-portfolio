@@ -47,9 +47,9 @@ site:
   template: book-theme
   options:
     logo_text: " "
+    logo: ./images/logo-cream.svg
+    logo_dark: ./images/logo-cream.svg
+    favicon: ./images/favicon-cream.png
     style: ./style.css
-    logo: images/logo.svg
-    logo_dark: images/logo-dark.svg
-    favicon: images/favicon.svg
   parts:
     primary_sidebar_footer: _site/primary_sidebar_footer.md

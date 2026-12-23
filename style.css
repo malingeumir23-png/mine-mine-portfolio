@@ -77,10 +77,6 @@ body {
   color: var(--chiffon) !important;
 }
 
-.myst-home-link {
-  display: none !important;
-}
-
 /* =========================================
    LEFT SIDEBAR
    ========================================= */
@@ -1228,4 +1224,12 @@ html:is(.dark, [data-theme='dark'], [data-mode='dark']) body :is(dialog, [role="
 html body :is(dialog, [role="dialog"]) li:hover {
   transform: translateY(-1px);
   border-color: #8888CB;
+}
+
+/* Logo size in the top-left */
+.myst-home-link,
+.myst-home-link img,
+.myst-home-link svg {
+  max-height: 40px;
+  width: auto;
 }
