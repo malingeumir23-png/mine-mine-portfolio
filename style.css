@@ -1233,3 +1233,45 @@ html body :is(dialog, [role="dialog"]) li:hover {
   max-height: 40px;
   width: auto;
 }
+
+/* =========================================
+   SEARCH BAR: TYPING, WHOLE LETTERS ONLY
+   ========================================= */
+
+html body button:has(kbd)::after {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 2px solid #8888CB;
+  animation:
+    eumir-type 5.5s step-end infinite,
+    eumir-blink .8s step-end infinite;
+}
+
+/* Widths measured from Montserrat: E, Eu, Eum, Eumi, Eumir */
+@keyframes eumir-type {
+  0%   { width: 0; }
+  6%   { width: .71em; }
+  12%  { width: 1.42em; }
+  18%  { width: 2.52em; }
+  24%  { width: 2.82em; }
+  30%  { width: 3.26em; }
+  72%  { width: 2.82em; }
+  77%  { width: 2.52em; }
+  82%  { width: 1.42em; }
+  87%  { width: .71em; }
+  92%  { width: 0; }
+}
+
+@keyframes eumir-blink {
+  0%, 100% { border-right-color: #8888CB; }
+  50%      { border-right-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body button:has(kbd)::after {
+    animation: none !important;
+    width: auto;
+    border-right: 0;
+  }
+}
